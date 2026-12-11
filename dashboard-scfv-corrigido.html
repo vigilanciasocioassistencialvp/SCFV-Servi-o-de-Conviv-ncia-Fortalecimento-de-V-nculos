@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCFV — Vale do Paraíso/RO · Observatório Socioassistencial</title>
+<style>
+:root{
+  --fundo:#F4F6FA;        /* Branco Extrato — 60% principal */
+  --cofre:#0B2D5B;        /* Azul Cofre — 30% secundária */
+  --cofre-2:#14467E;
+  --cofre-soft:#E7EDF5;
+  --turq:#0FA3A3;         /* Turquesa Câmbio — 10% destaque */
+  --turq-soft:#E2F3F3;
+  --turq-dark:#0B7D7D;
+  --ink:#16283F;
+  --muted:#5A6B80;
+  --card:#FFFFFF;
+  --line:#D9E2EE;
+  --shadow:0 10px 28px rgba(11,45,91,.10);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--ink);
+  font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--turq-dark)}
+.shell{max-width:1280px;margin:0 auto;padding:28px 24px 40px}
+
+/* ---------- Cabeçalho ---------- */
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;
+  background:linear-gradient(120deg,#081F40 0%,var(--cofre) 55%,#0E4A6E 100%);
+  color:#fff;border-radius:24px;padding:32px 34px 30px;position:relative;overflow:hidden;
+  box-shadow:0 18px 40px rgba(11,45,91,.22)}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;
+  background:linear-gradient(90deg,var(--turq) 0 34%,#7FD1D1 34% 60%,rgba(255,255,255,.25) 60%)}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:#8FD8D8;margin-bottom:8px}
+.title{font-size:clamp(28px,4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.title span{color:#8FD8D8}
+.subtitle{color:#D6E4F2;margin:12px 0 0;max-width:820px;font-size:15px}
+.topmeta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  color:#EAF2FA;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700}
+.brand{text-align:center;min-width:92px;padding:12px 10px;flex-shrink:0;
+  border-radius:18px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);
+  font-weight:900;font-size:24px;line-height:1.1}
+.brand small{display:block;font-size:10px;letter-spacing:.14em;font-weight:700;color:#BFD6EA;margin-top:4px}
+@media(max-width:760px){.brand{position:static;margin-top:18px;display:inline-block}}
+
+/* ---------- Filtros ---------- */
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:20px 0;
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:14px 16px;box-shadow:var(--shadow)}
+.control{display:grid;gap:4px}
+.control label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+select{font:inherit;border:1px solid var(--line);background:#FBFCFE;color:var(--ink);
+  padding:9px 12px;border-radius:10px;min-width:190px}
+.note{margin-left:auto;color:var(--muted);font-size:12px}
+
+/* ---------- Grade ---------- */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:22px;box-shadow:var(--shadow);min-width:0}
+.kpi{grid-column:span 3;border-top:5px solid var(--turq)}
+.kpi .label{color:var(--muted);font-size:13px;font-weight:700}
+.kpi .value{font-size:44px;font-weight:850;letter-spacing:-.04em;color:var(--cofre);margin:10px 0 2px;line-height:1}
+.kpi .hint{font-size:12px;color:var(--muted)}
+.kpi .hint b{color:var(--cofre)}
+.wide{grid-column:span 8}
+.side{grid-column:span 4}
+.half{grid-column:span 6}
+.full{grid-column:span 12}
+.section-title{font-size:20px;margin:0 0 4px;letter-spacing:-.01em;color:var(--cofre)}
+.section-sub{font-size:12.5px;color:var(--muted);margin:0 0 16px}
+.section-sub b{color:var(--cofre)}
+
+/* ---------- Barras (rótulos sempre inteiros, sem corte) ---------- */
+.barrow{display:grid;grid-template-columns:minmax(170px,44%) 1fr 64px;gap:12px;
+  align-items:center;margin:12px 0}
+.barlabel{font-size:13px;line-height:1.3;overflow-wrap:break-word}
+.bartrack{height:11px;background:#E8EEF5;border-radius:99px;overflow:hidden;min-width:0}
+.barfill{height:100%;border-radius:99px;background:var(--turq)}
+.barval{text-align:right;font-weight:800;font-size:13px;color:var(--cofre);white-space:nowrap}
+.barval small{color:var(--muted);font-weight:600}
+.ageblock{margin:18px 0 22px;padding-bottom:18px;border-bottom:1px solid #EDF1F7}
+.ageblock:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.agehead{display:flex;justify-content:space-between;gap:12px;font-weight:800;font-size:14px;color:var(--cofre)}
+.agehead span:last-child{white-space:nowrap}
+.legend{font-size:12.5px;color:var(--muted);margin-top:14px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* ---------- Chamadas / avisos ---------- */
+.callout{background:var(--turq-soft);border:1px solid #BFE3E3;border-radius:14px;
+  padding:14px 16px;color:#0B4A4A;font-size:13.5px;line-height:1.5}
+.callout strong{color:var(--cofre)}
+.callout.warn{background:#FFF6E5;border-color:#F0D9A0;color:#6B4E12}
+.callout.warn strong{color:#4D3717}
+.bigpct{font-size:40px;font-weight:850;color:var(--cofre);line-height:1;letter-spacing:-.03em}
+.bigpct small{font-size:15px;font-weight:700;color:var(--muted);letter-spacing:0}
+
+/* ---------- Mapa ---------- */
+.map-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.map-link{white-space:nowrap;color:#fff;font-size:13px;font-weight:800;text-decoration:none;
+  background:var(--turq);padding:11px 16px;border-radius:999px;box-shadow:0 6px 16px rgba(15,163,163,.35)}
+.map-link:hover{background:var(--turq-dark)}
+.map-box{margin-top:16px;border-radius:16px;border:1px dashed #9CC8D8;background:var(--cofre-soft);
+  color:var(--muted);padding:22px;text-align:center;font-size:13.5px;line-height:1.55}
+.layerchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.layerchips span{background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:5px 11px;font-size:12px;font-weight:700;color:var(--cofre)}
+
+/* ---------- Listas / fontes ---------- */
+.sources{display:grid;gap:4px}
+.sources a{color:var(--turq-dark);font-weight:700;text-decoration:none;padding:9px 0;border-bottom:1px solid #E7EDF5}
+.sources a:hover{text-decoration:underline}
+.reading p{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+.reading p strong{color:var(--cofre)}
+.footer{color:var(--muted);font-size:12px;padding:22px 4px 6px;line-height:1.6}
+.contact{background:var(--cofre);color:#D6E4F2;border-radius:20px;padding:24px 26px;margin-top:16px}
+.contact h2{color:#fff;font-size:18px;margin:0 0 4px}
+.contact p{margin:4px 0;font-size:13.5px}
+.contact a{color:#8FD8D8}
+.contact .cgrid{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:10px}
+.hidden{display:none!important}
+
+@media(max-width:900px){
+  .kpi{grid-column:span 6}
+  .wide,.side,.half,.full{grid-column:span 12}
+  .note{width:100%;margin-left:0}
+}
+@media(max-width:560px){
+  .shell{padding:16px 12px 32px}
+  .topbar{padding:24px 20px;flex-wrap:wrap}
+  .title{font-size:32px}
+  .kpi{grid-column:span 12}
+  .card{padding:18px 16px}
+  .controls{position:static}
+  select{width:100%}
+  .control{flex:1 1 150px}
+  .barrow{grid-template-columns:minmax(120px,46%) 1fr 56px;gap:8px}
+  .kpi .value{font-size:38px}
+}
+</style>
+</head>
+<body><main class="shell">
+
+<header class="topbar">
+  <div style="min-width:0">
+  <div class="eyebrow">Observatório Socioassistencial · Território e Proteção Social</div>
+  <h1 class="title">SCFV — Serviço de Convivência<br>e Fortalecimento de Vínculos <span>· Vale do Paraíso / RO</span></h1>
+  <p class="subtitle">Painel de leitura rápida da rede socioassistencial, dos usuários do SCFV e das situações prioritárias registradas no SISC. Uma visão para apoiar o diagnóstico, o planejamento e a vigilância socioassistencial.</p>
+  <div class="topmeta">
+    <span class="chip">Extração: 23/11/2026</span>
+    <span class="chip">1 município · 1 CRAS</span>
+    <span class="chip">Fontes: SISC e CadÚnico</span>
+  </div>
+  </div>
+  <div class="brand">VP<small>RO · 110180</small></div>
+</header>
+
+<section class="controls">
+  <div class="control"><label for="year">Ano da extração</label>
+    <select id="year"><option value="2026">2026</option></select></div>
+  <div class="control"><label for="theme">Tema em foco</label>
+    <select id="theme">
+      <option value="all">Visão geral</option>
+      <option value="users">Usuários e faixas etárias</option>
+      <option value="priority">Situações prioritárias</option>
+      <option value="confirmation">Confirmação do SCFV</option>
+    </select></div>
+  <span class="note">Extração disponível: <b>23/11/2026</b> · 1 município · 1 CRAS</span>
+</section>
+
+<div class="grid">
+
+  <!-- KPIs -->
+  <section class="card kpi"><div class="label">Usuários ativos</div>
+    <div class="value" id="kpiActive">—</div>
+    <div class="hint">cadastros no relatório de situações</div></section>
+  <section class="card kpi"><div class="label">Usuários prioritários</div>
+    <div class="value" id="kpiPriority">—</div>
+    <div class="hint" id="kpiPriorityHint">situações prioritárias registradas</div></section>
+  <section class="card kpi"><div class="label">Total por faixa etária</div>
+    <div class="value" id="kpiGroup">—</div>
+    <div class="hint">soma das faixas 0–17, 18–59 e 60+ anos</div></section>
+  <section class="card kpi"><div class="label">Confirmação SCFV</div>
+    <div class="value" id="kpiConfirm">—</div>
+    <div class="hint">de 144 registros confirmados</div></section>
+
+  <!-- Quem está no SCFV -->
+  <section class="card wide" data-theme="users">
+    <h2 class="section-title">Quem está no SCFV?</h2>
+    <p class="section-sub">Distribuição da base consolidada por faixa etária. As barras destacam o total e separam prioridade de não prioridade.</p>
+    <div id="ageChart"></div>
+    <p class="legend">Legenda: <span class="dot" style="background:var(--cofre)"></span>Prioritário ·
+      <span class="dot" style="background:var(--turq)"></span>Não prioritário</p>
+  </section>
+
+  <!-- Mapa -->
+  <section class="card full" data-theme="users">
+    <div class="map-head">
+      <div>
+        <div class="eyebrow" style="color:var(--turq-dark)">Leitura territorial</div>
+        <h2 class="section-title">Mapa socioterritorial de Vale do Paraíso</h2>
+        <p class="section-sub">Mapa produzido pela Vigilância Socioassistencial. Consulte o mapa original para referências da rede de proteção e do território municipal.</p>
+      </div>
+      <a class="map-link" href="https://www.google.com/maps/d/u/0/viewer?mid=1cOkQtDXKovZnxrNpT0VSICFzD5YR13M&amp;ll=-10.359809457774334%2C-62.14898078764782&amp;z=10" target="_blank" rel="noopener">Abrir mapa original ↗</a>
+    </div>
+    <div class="map-box">
+      O mapa original é aberto em uma nova aba e requer conexão com a internet.
+      <div class="layerchips">
+        <span>Zona rural</span><span>Escolas</span><span>Equipamentos SUAS e rede de proteção</span>
+        <span>Trabalho / agroindústria</span><span>Distrito de Santa Rosa</span>
+        <span>Territórios de abrangência do CRAS</span><span>Igrejas</span>
+        <span>Segurança</span><span>Cultura</span><span>Esporte</span><span>Saúde</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Situações prioritárias -->
+  <section class="card half" data-theme="priority">
+    <h2 class="section-title">Situações prioritárias</h2>
+    <p class="section-sub">Contagens registradas no relatório de situações prioritárias. Valores zero são exibidos como zero, não como dado ausente.</p>
+    <div id="priorityChart"></div>
+  </section>
+
+  <!-- Perfil -->
+  <section class="card half" data-theme="priority">
+    <h2 class="section-title">Perfil dos usuários ativos</h2>
+    <p class="section-sub">Distribuição por raça/cor e gênero, somada a partir das linhas detalhadas do relatório.</p>
+    <div id="profileChart"></div>
+  </section>
+
+  <!-- Grupos -->
+  <section class="card wide" data-theme="users">
+    <h2 class="section-title">Grupos do SCFV — todos os 10 grupos ativos</h2>
+    <p class="section-sub">Ranking completo dos grupos informados no relatório. Nomes exibidos por inteiro, sem corte.</p>
+    <div id="groupChart"></div>
+  </section>
+
+  <!-- Confirmação -->
+  <section class="card side" data-theme="confirmation">
+    <h2 class="section-title">Confirmação do SCFV</h2>
+    <p class="section-sub">Relatório quantitativo de confirmação extraído do SISC.</p>
+    <div class="callout"><strong>100% confirmados</strong><br>144 de 144 registros foram confirmados. Entre os confirmados, 144 indicaram “sim”.</div>
+    <div style="margin-top:18px" id="confirmChart"></div>
+    <div class="callout warn" style="margin-top:18px"><strong>Divergência preservada, não corrigida:</strong><br>
+      o relatório de confirmação registra <strong>144 pessoas</strong>, duas a mais que as bases de usuários detalhadas e por faixa etária (<strong>142</strong>). A diferença de 2 foi mantida como está na fonte.</div>
+  </section>
+
+  <!-- Leitura rápida -->
+  <section class="card wide">
+    <h2 class="section-title">Leitura rápida</h2>
+    <p class="section-sub">Indicadores para orientar a navegação, sem substituir a análise técnica do prontuário ou o acompanhamento da equipe.</p>
+    <div class="reading" id="reading"></div>
+  </section>
+
+  <!-- Fontes e lacunas -->
+  <section class="card side">
+    <h2 class="section-title">Fontes e lacunas</h2>
+    <p class="section-sub">Transparência sobre origem, recorte e limites.</p>
+    <div class="sources">
+      <a href="https://aplicacoes.mds.gov.br/sisc/auth/index.php" target="_blank" rel="noopener">SISC · Ministério do Desenvolvimento Social</a>
+      <a href="https://www.gov.br/mds/pt-br/acoes-e-programas/cadastro-unico" target="_blank" rel="noopener">CadÚnico · Ministério do Desenvolvimento Social</a>
+      <div class="callout" style="margin-top:14px"><strong>Lacunas identificadas</strong><br>
+        • Não há série histórica: somente a extração de 23/11/2026.<br>
+        • Não há valores populacionais, metas, cobertura ou capacidade instalada no conjunto recebido.<br>
+        • O relatório detalhado do SISC não traz coordenadas; o mapa socioterritorial é uma fonte territorial complementar e possui data/escopo próprios.<br>
+        • Os números retratam registros do SISC e não devem ser interpretados como prevalência municipal.</div>
+    </div>
+  </section>
+</div>
+
+<footer class="footer">
+  Fonte original: <a href="https://aplicacoes.mds.gov.br/sisc/auth/index.php" target="_blank" rel="noopener">SISC · Ministério do Desenvolvimento Social</a> e <a href="https://www.gov.br/mds/pt-br/acoes-e-programas/cadastro-unico" target="_blank" rel="noopener">CadÚnico · Ministério do Desenvolvimento Social</a>. Dashboard autônomo: CSS, JavaScript e gráficos incorporados; o mapa original é acessado por link.
+</footer>
+
+<section class="contact">
+  <h2>Observatório Socioassistencial — Vale do Paraíso/RO</h2>
+  <p><strong>Alex do Carmo Golombiewski</strong> · Assistente Social nº 1953 CRESS · Técnico de Vigilância Socioassistencial — SEMTAS</p>
+  <div class="cgrid">
+    <span>Av. Paraíso, nº 2601 — Vale do Paraíso/RO</span>
+    <span>Telefone: (69) 3464-1005</span>
+    <span>WhatsApp: (69) 99320-0487</span>
+    <span>Segunda a sexta, 07h00–13h00</span>
+  </div>
+  <div class="cgrid">
+    <span><a href="mailto:vigilanciasocioassistencialvp@gmail.com">vigilanciasocioassistencialvp@gmail.com</a></span>
+    <span><a href="mailto:semtas@valedoparaiso.ro.gov.br">semtas@valedoparaiso.ro.gov.br</a></span>
+    <span><a href="https://www.valedoparaiso.ro.gov.br" target="_blank" rel="noopener">www.valedoparaiso.ro.gov.br</a></span>
+  </div>
+</section>
+
+</main>
+<script>
+// Dados copiados integralmente do HTML original (scfv_vale_do_paraiso.html) — nenhum valor alterado.
+const DATA={"year":2026,"extraction_date":"23/11/2026","municipio":"Vale do Paraíso","uf":"RO","ibge":"110180","cras":"11018004037-CASA DAS FAMÍLIAS","confirm":{"total":144,"confirmados":144,"confirmados_pct":100.0,"nao_confirmados":0,"sim":144,"nao":0},"ages":{"0 a 17":{"prioritario":2,"nao_prioritario":65,"total":67},"18 a 59":{"prioritario":1,"nao_prioritario":47,"total":48},"60+":{"prioritario":1,"nao_prioritario":26,"total":27}},"totals":{"prioritario":4,"nao_prioritario":138,"geral":142},"active_total":142,"priority_total":4,"situation_totals":{"isolamento":1,"trabalho_infantil":0,"violencia":1,"fora_escola":0,"acolhimento":0,"medida_socioeducativa":0,"egressos":0,"abuso_exploracao":0,"medidas_ECA":0,"situacao_rua":0,"pcd":2},"by_group":[{"grupo":"GRUPO DE MULHERES A FELICIDADE NÃO TEM IDADE","ativos":24,"prioritarios":2},{"grupo":"Infancia Colorida","ativos":24,"prioritarios":0},{"grupo":"GRUPO DE GESTANTE;PREPARANDO A GRANDE CHEGADA","ativos":23,"prioritarios":0},{"grupo":"CONSTRUINDO UM FUTURO COM MAIS CIDADANIA","ativos":19,"prioritarios":1},{"grupo":"GRUPO TERCEIRA IDADE A FELICIDADE NAO TEM IDADE","ativos":16,"prioritarios":0},{"grupo":"contruindo um futuro com mais cidadania 2","ativos":13,"prioritarios":0},{"grupo":"grupo da terceira idade 02","ativos":10,"prioritarios":0},{"grupo":"CONSTRUINDO FUTURO COM MAIS CIDADANIA","ativos":7,"prioritarios":0},{"grupo":"JOVENS EM AÇAO","ativos":4,"prioritarios":1},{"grupo":"FELICIDADE NÃO TEM IDADE 2","ativos":2,"prioritarios":0}],"by_race":{"Branca":44,"Parda":88,"Preta":9,"Amarela":1},"by_gender":{"Feminino":94,"Masculino":48}};
+const fmt=n=>new Intl.NumberFormat('pt-BR').format(n),
+  pct=(n,d)=>d?Math.round(n/d*100):0,
+  $=s=>document.querySelector(s);
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function bar(label,val,max,color,extra){
+  return '<div class="barrow" title="'+esc(label)+': '+fmt(val)+'">'
+    +'<div class="barlabel">'+esc(label)+'</div>'
+    +'<div class="bartrack"><div class="barfill" style="width:'+(max?Math.max(2,val/max*100):0)+'%;background:'+color+'"></div></div>'
+    +'<div class="barval">'+fmt(val)+(extra||'')+'</div></div>';
+}
+function render(){
+  $('#kpiActive').textContent=fmt(DATA.active_total);
+  $('#kpiPriority').textContent=fmt(DATA.priority_total);
+  $('#kpiGroup').textContent=fmt(DATA.totals.geral);
+  $('#kpiConfirm').textContent=DATA.confirm.confirmados_pct.toFixed(0)+'%';
+  $('#kpiPriorityHint').textContent=DATA.priority_total+' usuários em '
+    +Object.values(DATA.situation_totals).filter(v=>v>0).length+' marcadores com ocorrência';
+
+  const ages=Object.entries(DATA.ages),ageMax=Math.max(...ages.map(([,v])=>v.total));
+  $('#ageChart').innerHTML=ages.map(([k,v])=>'<div class="ageblock">'
+    +'<div class="agehead"><span>'+esc(k)+' anos</span><span>'+fmt(v.total)+' · '+pct(v.total,DATA.totals.geral)+'%</span></div>'
+    +bar('Prioritário',v.prioritario,ageMax,'var(--cofre)')
+    +bar('Não prioritário',v.nao_prioritario,ageMax,'var(--turq)')+'</div>').join('');
+
+  const labels={isolamento:'Isolamento',trabalho_infantil:'Trabalho infantil',violencia:'Violência ou negligência',fora_escola:'Fora da escola / defasagem',acolhimento:'Acolhimento',medida_socioeducativa:'Medida socioeducativa',egressos:'Egressos de medidas',abuso_exploracao:'Abuso / exploração sexual',medidas_ECA:'Medidas de proteção do ECA',situacao_rua:'Situação de rua',pcd:'Vulnerabilidade relacionada à deficiência'};
+  const sit=Object.entries(DATA.situation_totals).sort((a,b)=>b[1]-a[1]),
+        sitMax=Math.max(...sit.map(x=>x[1]),1);
+  $('#priorityChart').innerHTML=sit.map(([k,v])=>bar(labels[k]||k,v,sitMax,'var(--turq)')).join('')
+    +'<p class="legend">Somente 4 usuários são prioritários no total; os marcadores acima somam as ocorrências registradas nas linhas detalhadas.</p>';
+
+  const race=Object.entries(DATA.by_race).sort((a,b)=>b[1]-a[1]),
+        gender=Object.entries(DATA.by_gender).sort((a,b)=>b[1]-a[1]);
+  $('#profileChart').innerHTML='<div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase">Raça/cor</div>'
+    +race.map(([k,v])=>bar(k,v,Math.max(...race.map(x=>x[1])),'var(--cofre)',' <small>· '+pct(v,DATA.totals.geral)+'%</small>')).join('')
+    +'<div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-top:20px">Gênero</div>'
+    +gender.map(([k,v])=>bar(k,v,Math.max(...gender.map(x=>x[1])),'var(--turq)',' <small>· '+pct(v,DATA.totals.geral)+'%</small>')).join('');
+
+  const groups=[...DATA.by_group].sort((a,b)=>b.ativos-a.ativos),
+        gm=Math.max(...groups.map(x=>x.ativos)),
+        gsum=groups.reduce((s,x)=>s+x.ativos,0);
+  $('#groupChart').innerHTML=groups.map(x=>bar(x.grupo,x.ativos,gm,'var(--turq)',' <small>· '+x.prioritarios+' pri.</small>')).join('')
+    +'<p class="legend"><b style="color:var(--cofre)">'+groups.length+' grupos ativos · '+fmt(gsum)+' usuários somados nos grupos.</b></p>';
+
+  $('#confirmChart').innerHTML=bar('Confirmados',DATA.confirm.confirmados,DATA.confirm.total,'var(--turq)')
+    +bar('Não confirmados',DATA.confirm.nao_confirmados,DATA.confirm.total,'#D9E2EE');
+
+  $('#reading').innerHTML='<p><strong>'+fmt(DATA.active_total)+' ativos</strong> aparecem no relatório detalhado, enquanto a consolidação por faixa etária totaliza <strong>'+fmt(DATA.totals.geral)+'</strong>. O relatório de confirmação registra 144 pessoas, duas a mais que as bases de usuários detalhadas e por faixa etária; essa diferença foi preservada, não corrigida.</p>'
+    +'<p>A maior concentração está na faixa de <strong>0 a 17 anos</strong> ('+DATA.ages['0 a 17'].total+' registros). As situações prioritárias positivas aparecem pontualmente nas linhas detalhadas, com destaque para vulnerabilidade relacionada a pessoas com deficiência e isolamento.</p>';
+}
+function filter(){
+  const v=$('#theme').value;
+  document.querySelectorAll('[data-theme]').forEach(e=>{
+    e.classList.toggle('hidden', v!=='all' && e.dataset.theme!==v);
+  });
+}
+$('#theme').addEventListener('change',filter);
+$('#year').addEventListener('change',()=>alert('Não há outra extração disponível nos arquivos recebidos.'));
+render();
+</script>
+</body>
+</html>
